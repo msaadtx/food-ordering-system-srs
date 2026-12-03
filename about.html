@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — QAU Food Hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{navy:'#0b2b4e',green:'#1a7f5a',gold:'#f5b342',cream:'#fef9f0'}}}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="text-gray-800">
+<div id="toast"></div>
+
+<nav class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="index.html" class="font-bold text-xl text-navy">QAU Food Hub</a>
+    <div class="hidden md:flex gap-6 text-sm font-medium">
+      <a href="index.html" class="hover:text-green">Home</a>
+      <a href="explore.html" class="hover:text-green">Explore</a>
+      <a href="huts.html" class="hover:text-green">Huts</a>
+      <a href="orders.html" class="hover:text-green">Orders</a>
+      <a href="about.html" class="text-green">About</a>
+      <a href="login.html" class="hover:text-green">Login</a>
+      <a href="signup.html" class="hover:text-green">Sign Up</a>
+    </div>
+    <a href="cart.html" class="relative p-2">🛒<span id="cartBadge" class="badge hidden">0</span></a>
+  </div>
+</nav>
+
+<main class="max-w-3xl mx-auto px-4 py-8 min-h-[70vh]">
+  <h1 class="text-3xl font-bold text-navy mb-4">About QAU Food Hub</h1>
+  <p class="text-gray-600 mb-3"><b>QAU Food Hub</b> A convenient online food ordering platform designed exclusively for students of Quaid-i-Azam University, Islamabad. Explore university food huts, browse daily meals, snacks, and fast food, and place your orders with ease.</p>
+  <p class="text-gray-600">Built with ❤️ for QAU students.</p>
+</main>
+
+<footer class="bg-navy text-white text-center text-xs py-6 mt-10"> QAU Food Hub </footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>boot('about')</script>
+</body>
+</html>
