@@ -1,7 +1,8 @@
 # Use Case Descriptions
 
 ---
-
+3. Specification requirements and Use Cases
+This section describes all major features of the system in the form of use cases. Each use case follows a standard format that includes the actors involved, description of these features, which are the preconditions that must be satisfied before the use case begins, the step-by-step flow of the interaction, the postconditions that are true after the use case completes successfully, and the alternate flows that handle exceptions and error conditions.
 ### Use case#01: 3.1 User Registration
 
 | Field | Details |
