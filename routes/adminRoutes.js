@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const { requireAdmin } = require('../middleware/adminAuth');
+const c = require('../controllers/adminController');
+router.use(requireAdmin);
+router.get('/overview', c.getOverview);
+router.get('/huts', c.listHuts); router.post('/huts', c.createHut); router.put('/huts/:id', c.updateHut); router.delete('/huts/:id', c.deleteHut);
+router.get('/vendors', c.listVendors); router.post('/vendors', c.createVendor); router.put('/vendors/:id', c.updateVendor); router.patch('/vendors/:id/active', c.setVendorActive); router.delete('/vendors/:id', c.deleteVendor);
+router.get('/products', c.listProducts); router.post('/products', c.createProduct); router.put('/products/:id', c.updateProduct); router.patch('/products/:id/availability', c.setProductAvailability); router.delete('/products/:id', c.deleteProduct);
+router.get('/orders', c.listOrders); router.patch('/orders/:id/status', c.updateOrder);
+module.exports = router;

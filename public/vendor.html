@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor Dashboard — QAU Food Hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{navy:'#0b2b4e',green:'#1a7f5a',gold:'#f5b342',cream:'#fef9f0'}}}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="text-gray-800">
+<div id="toast"></div>
+
+<nav class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="index.html" class="font-bold text-xl text-navy">QAU Food Hub</a>
+    <div class="flex items-center gap-4 text-sm">
+      <a href="index.html" class="hover:text-green">View Store</a>
+      <span id="vendorNav" class="font-semibold text-navy">Vendor</span>
+      <button onclick="logoutUser()" class="text-red-600 font-medium">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-4 py-8 min-h-[75vh]">
+
+  <div class="bg-navy text-white rounded-3xl p-7 mb-8">
+    <p class="text-sm text-gray-200">Vendor Dashboard</p>
+    <h1 id="hutName" class="text-3xl font-bold mt-1">Loading your hut...</h1>
+    <p id="vendorWelcome" class="text-gray-200 mt-2"></p>
+  </div>
+
+  <!-- Dashboard tabs -->
+  <div class="flex flex-wrap gap-3 mb-6" role="tablist" aria-label="Vendor dashboard sections">
+
+    <button id="ordersTab" type="button" role="tab"
+      aria-selected="true" aria-controls="vendorOrdersSection"
+      onclick="switchVendorSection('orders')"
+      class="px-5 py-3 rounded-xl font-semibold text-sm bg-navy text-white">
+      Incoming Orders
+    </button>
+
+    <button id="productsTab" type="button" role="tab"
+      aria-selected="false" aria-controls="vendorProductsSection"
+      onclick="switchVendorSection('products')"
+      class="px-5 py-3 rounded-xl font-semibold text-sm bg-gray-100 text-navy hover:bg-gray-200">
+      Your Products
+    </button>
+
+  </div>
+
+  <!-- PRODUCTS SECTION -->
+  <div id="vendorProductsSection" role="tabpanel"
+       aria-labelledby="productsTab" hidden>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <section class="lg:col-span-1 bg-white rounded-2xl shadow p-6 h-fit">
+        <h2 id="formTitle" class="text-xl font-bold text-navy mb-4">Add a Product</h2>
+
+        <form id="productForm" class="space-y-3">
+
+          <label class="block text-sm font-medium">
+            Product name
+            <input id="productName" required maxlength="80"
+              class="mt-1 w-full border rounded-lg p-3"
+              placeholder="e.g. Chicken Biryani">
+          </label>
+
+          <label class="block text-sm font-medium">
+            Category
+            <select id="productCategory" required
+              class="mt-1 w-full border rounded-lg p-3">
+              <option value="">Select category</option>
+              <option>Daily Meals</option>
+              <option>Fast Food</option>
+              <option>Snacks</option>
+              <option>Drinks</option>
+            </select>
+          </label>
+
+          <label class="block text-sm font-medium">
+            Price (PKR)
+            <input id="productPrice" type="number" min="1" step="1"
+              required class="mt-1 w-full border rounded-lg p-3"
+              placeholder="250">
+          </label>
+
+          <label class="block text-sm font-medium">
+            Image URL
+            <input id="productImage" type="url" required
+              class="mt-1 w-full border rounded-lg p-3"
+              placeholder="https://...">
+          </label>
+
+          <label class="block text-sm font-medium">
+            Description (optional)
+            <textarea id="productDescription" maxlength="300" rows="3"
+              class="mt-1 w-full border rounded-lg p-3"
+              placeholder="Short description"></textarea>
+          </label>
+
+          <button id="saveProduct" class="btn btn-p w-full" type="submit">
+            Add Product
+          </button>
+
+          <button id="cancelEdit" class="btn btn-o w-full hidden" type="button">
+            Cancel Edit
+          </button>
+
+        </form>
+
+        <p class="text-xs text-gray-400 mt-4">
+          Products are automatically assigned to your hut. You cannot select another hut.
+        </p>
+      </section>
+
+      <section class="lg:col-span-2">
+
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-navy">Your Products</h2>
+          <span id="productCount" class="text-sm text-gray-500">0 products</span>
+        </div>
+
+        <div id="vendorProducts" class="space-y-3">
+          <p class="text-gray-500">Loading products...</p>
+        </div>
+
+      </section>
+
+    </div>
+  </div>
+  <!-- PRODUCTS SECTION ENDS HERE -->
+
+  <!-- ORDERS SECTION: SEPARATE FROM PRODUCTS -->
+  <section id="vendorOrdersSection" class="mt-6"
+           role="tabpanel" aria-labelledby="ordersTab">
+
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl font-bold text-navy">Incoming Orders</h2>
+      <button type="button" onclick="loadVendorOrders()" class="btn btn-o text-sm">
+        Refresh
+      </button>
+    </div>
+
+    <div id="vendorOrders" class="space-y-3">
+      <p class="text-gray-500">Loading orders...</p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="bg-navy text-white text-center text-xs py-6 mt-10">
+  QAU Food Hub · Vendor Portal
+</footer>
+
+<script src="app.js"></script>
+<script src="vendor.js"></script>
+<script>boot('vendor');</script>
+
+</body>
+</html>
